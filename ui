@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Wellness Monitor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7f9fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header, footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #2c3e50;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 30px;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: 600;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        select:focus, textarea:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52,152,219,0.5);
+            outline: none;
+        }
+
+        .button {
+            width: 100%;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .button:hover {
+            background: #2980b9;
+            transform: scale(1.02);
+        }
+
+        .summary, .suggestions, .tips {
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.5s ease, max-height 0.5s ease;
+        }
+
+        .summary.show, .suggestions.show {
+            opacity: 1;
+            max-height: 500px;
+        }
+
+        .summary h3, .suggestions h3, .tips h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        ul {
+            list-style: disc inside;
+            padding-left: 0;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Student Wellness Monitor</h2>
+</header>
+
+<div class="container">
+    <form id="wellnessForm">
+        <label for="mood">How are you feeling today?</label>
+        <select id="mood" required>
+            <option value="">Select mood</option>
+            <option value="happy">😊 Happy</option>
+            <option value="okay">😐 Okay</option>
+            <option value="sad">😢 Sad</option>
+            <option value="stressed">😰 Stressed</option>
+            <option value="anxious">😟 Anxious</option>
+            <option value="tired">😴 Tired</option>
+            <option value="angry">😡 Angry</option>
+        </select>
+
+        <label for="notes">Additional Notes</label>
+        <textarea id="notes" rows="4" placeholder="Write how you feel..."></textarea>
+
+        <button type="submit" class="button">Submit</button>
+    </form>
+
+    <div class="summary" id="summary">
+        <h3>Your Wellness Summary</h3>
+        <p><strong>Mood:</strong> <span id="moodDisplay"></span></p>
+        <p><strong>Notes:</strong> <span id="notesDisplay"></span></p>
+    </div>
+
+    <div class="suggestions" id="suggestions">
+        <h3>Suggestions to Improve or Maintain Your Mood</h3>
+        <ul id="suggestionList"></ul>
+    </div>
+
+    <div class="tips">
+        <h3>Wellness Tips</h3>
+        <ul>
+            <li>Take deep breaths and relax regularly.</li>
+            <li>Ensure you are getting enough sleep each night.</li>
+            <li>Stay hydrated throughout the day.</li>
+            <li>Talk to friends or counselors if you feel stressed.</li>
+            <li>Engage in hobbies and activities you enjoy.</li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Student Wellness Monitor
+</footer>
+
+<script>
+    const form = document.getElementById('wellnessForm');
+    const summary = document.getElementById('summary');
+    const moodDisplay = document.getElementById('moodDisplay');
+    const notesDisplay = document.getElementById('notesDisplay');
+    const suggestions = document.getElementById('suggestions');
+    const suggestionList = document.getElementById('suggestionList');
+
+    const moodSuggestions = {
+        "happy": [
+            "Keep doing the activities that make you happy.",
+            "Share your joy with friends and family.",
+            "Take some time to relax and celebrate your achievements."
+        ],
+        "okay": [
+            "Take a short walk outdoors.",
+            "Listen to relaxing music.",
+            "Try a breathing exercise."
+        ],
+        "sad": [
+            "Talk to a friend or family member.",
+            "Write down your thoughts.",
+            "Do something creative like drawing or journaling."
+        ],
+        "stressed": [
+            "Take breaks regularly.",
+            "Prioritize tasks and stay organized.",
+            "Practice deep breathing techniques."
+        ],
+        "anxious": [
+            "Focus on slow and steady breathing.",
+            "Limit screen time and caffeine intake.",
+            "Connect with someone you trust."
+        ],
+        "tired": [
+            "Ensure you get 7-8 hours of sleep.",
+            "Take short naps when needed.",
+            "Eat nutritious meals and stay hydrated."
+        ],
+        "angry": [
+            "Count to ten before reacting.",
+            "Take a few deep breaths to calm down.",
+            "Engage in physical activities like jogging or stretching."
+        ]
+    };
+
+    const noteKeywords = {
+        "sleep": [
+            "Maintain a regular sleep schedule.",
+            "Create a relaxing bedtime routine.",
+            "Avoid caffeine before sleep."
+        ],
+        "exercise": [
+            "Incorporate physical activity into your daily routine.",
+            "Try light stretching or yoga exercises.",
+            "Go for a walk to refresh your mind."
+        ],
+        "talk": [
+            "Reach out to friends or family.",
+            "Consider joining support groups.",
+            "Speak with a counselor for guidance."
+        ],
+        "meditation": [
+            "Practice mindfulness meditation for a few minutes daily.",
+            "Focus on deep breathing to relax.",
+            "Use guided meditation apps to help."
+        ],
+        "food": [
+            "Eat balanced and nutritious meals.",
+            "Stay hydrated throughout the day.",
+            "Avoid skipping meals to maintain energy."
+        ],
+        "breathing": [
+            "Practice deep breathing exercises to reduce stress.",
+            "Try breathing techniques like 4-7-8 method.",
+            "Inhale deeply and exhale slowly to calm yourself."
+        ]
+    };
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const mood = document.getElementById('mood').value;
+        const notes = document.getElementById('notes').value.trim().toLowerCase();
+
+        moodDisplay.textContent = mood.charAt(0).toUpperCase() + mood.slice(1);
+        notesDisplay.textContent = notes ? document.getElementById('notes').value : "No additional notes.";
+
+        summary.classList.add('show');
+
+        let suggestionsSet = new Set();
+
+        // Add mood-based suggestions
+        if(mood in moodSuggestions) {
+            moodSuggestions[mood].forEach(item => suggestionsSet.add(item));
+        }
+
+        // Add note-based suggestions
+        for (let keyword in noteKeywords) {
+            if (notes.includes(keyword)) {
+                noteKeywords[keyword].forEach(item => suggestionsSet.add(item));
+            }
+        }
+
+        // Update suggestions display
+        suggestionList.innerHTML = "";
+        if(suggestionsSet.size > 0) {
+            suggestionsSet.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                suggestionList.appendChild(li);
+            });
+            suggestions.classList.add('show');
+        } else {
+            suggestions.classList.remove('show');
+        }
+    });
+</script>
+
+</body>
+</html>
